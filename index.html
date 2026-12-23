@@ -554,6 +554,75 @@ html.locked .app, html.locked .toast{display:none !important}
 .gate-card.shake{animation:gateShake .5s both}
 @media (max-height:560px){ .gate{align-items:flex-start; overflow:auto} }
 </style>
+<style>
+/* ================= بيانات العميل + قفل الاشتراك ================= */
+.cust-box{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);overflow:hidden}
+.cust-toggle{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;font:600 12.5px var(--f-b);color:var(--ink-2);text-align:start;-webkit-tap-highlight-color:transparent}
+.cust-toggle svg{width:15px;height:15px;flex:0 0 auto;color:var(--ink-3);transition:transform .2s var(--ease)}
+.cust-box.open .cust-toggle svg{transform:rotate(180deg)}
+.cust-body{display:none;padding:0 14px 14px}
+.cust-box.open .cust-body{display:block}
+.cust-hint{font-size:11.5px;line-height:1.65;color:var(--ink-3);margin-bottom:11px}
+
+/* ---------- الخلاصة (العدد + الفلتر) ---------- */
+.sum-card{padding:14px}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);transition:transform .12s var(--ease),box-shadow .2s var(--ease),border-color .15s}
+.sum:active{transform:scale(.97)}
+.sum b{font:700 22px var(--f-d);letter-spacing:-.5px;line-height:1.15}
+.sum span{font:600 10.5px var(--f-b);color:var(--ink-3);white-space:nowrap}
+.sum.ok b{color:#4F6141}
+.sum.soon b{color:#8A5A12}
+.sum.done b{color:var(--ink-2)}
+.sum.ok.on{border-color:#B9C7A4;background:#F4F8EC;box-shadow:0 0 0 2px rgba(108,127,88,.14)}
+.sum.soon.on{border-color:#E0BC7C;background:#FDF6E8;box-shadow:0 0 0 2px rgba(190,143,60,.16)}
+.sum.done.on{border-color:#D8CBBB;background:var(--surface-3);box-shadow:0 0 0 2px rgba(110,98,87,.12)}
+.sum-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.sum-foot .tiny{line-height:1.65}
+.sum-foot .link{flex:0 0 auto;font:600 12px var(--f-b);color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- سطر الكود: العميل + الحالة + الأزرار ---------- */
+.st{margin-inline-start:auto;font:600 11px var(--f-b);padding:3px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+.st.ok{background:var(--olive-soft);color:#4F6141}
+.st.soon{background:var(--gold-soft);color:#8A5A12}
+.st.done{background:var(--danger-soft);color:var(--danger)}
+.st.closed{background:var(--surface-3);color:var(--ink-2)}
+.lr-cust{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lr-cust b{font:600 13px var(--f-b);color:var(--ink)}
+.lr-cust .ph{font:600 12px var(--f-d);letter-spacing:.6px;color:var(--ink-2)}
+.lr-cust .ph.none{font:600 11.5px var(--f-b);letter-spacing:0;color:var(--ink-3)}
+.lr-cust.miss{font-size:12px;color:var(--ink-3)}
+.lr-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:3px}
+.lr-acts.mgmt{margin-top:6px}
+.abtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font:600 12px var(--f-b);color:var(--ink-2);text-decoration:none;transition:transform .12s var(--ease);-webkit-tap-highlight-color:transparent}
+.abtn:active{transform:scale(.96)}
+.abtn svg{width:15px;height:15px;flex:0 0 auto}
+.abtn.wa{background:#E9F5EC;border-color:#CBE4D3;color:#1E6B3B}
+.abtn.danger{background:var(--danger-soft);border-color:#F0D3CD;color:var(--danger)}
+.logrow.closed{background:var(--surface-2)}
+.logrow.closed .lr-bot b{color:var(--ink-3);text-decoration:line-through}
+.logrow.closed .lr-cust b{color:var(--ink-2)}
+.panel{margin-top:10px;padding:12px;border:1px dashed #E4D3BF;border-radius:14px;background:var(--surface)}
+.panel .field + .field{margin-top:11px}
+.pacts{display:flex;gap:8px;margin-top:12px}
+.pacts .subbtn{height:44px;font-size:13.5px;width:auto;flex:1}
+.panel-warn{margin-top:11px;font-size:11.5px;line-height:1.7;color:#8A3A22;background:#FDF1EE;border:1px solid #E9C0B6;border-radius:11px;padding:9px 11px}
+.panel-hd{font:600 12.5px var(--f-b);color:var(--ink);margin-bottom:10px}
+.panel-hd b{font-family:var(--f-d);letter-spacing:1px;direction:ltr;display:inline-block}
+
+.abtn.fb{background:var(--blue-soft);border-color:#CFDEE5;color:#3C5B69}
+
+/* ---------- قائمة الإلغاء ---------- */
+.rev-card{margin-top:0}
+.rev-steps{margin:6px 0 0}
+.rev-steps > li{font-size:12px;line-height:1.75;margin-bottom:8px}
+.rev-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rev-btns .subbtn{flex:1;min-width:170px;height:46px;font-size:13.5px;margin:0}
+.rev-btns .abtn{height:46px;padding:0 14px}
+.rev-prev{margin:12px 0 0;padding:10px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line-2);
+  font:600 10.5px ui-monospace,Menlo,Consolas,monospace;color:var(--ink-3);direction:ltr;text-align:left;
+  max-height:88px;overflow:auto;white-space:pre;line-height:1.6}
+</style>
 </head>
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
@@ -624,6 +693,7 @@ html.locked .app, html.locked .toast{display:none !important}
             </li>
             <li><b>لو الكود اترفض:</b> أشهر سبب إن كود الجهاز اللي بعتّهولك مش هو اللي في التطبيق (حرف واحد بيفرق)، أو إنه بيحاول يفعّل جهاز تاني. اطلبي منه يفتح «اشتراكي» ويصوّرلك كود الجهاز من الشاشة نفسها، واعملي كود جديد بالكود الصح. ولو الكود قديم من قبل ما السر يتغيّر، لازم كود جديد — القديم بيقف خلاص.</li>
             <li><b>التجديد:</b> نفس الخطوات وبنفس كود الجهاز. التجديد بيبدأ بعد آخر يوم في الاشتراك الحالي (مش من النهاردة)، فمفيش أيام بتضيع. السجل تحت بيوريك مين قرّب يخلص عشان تكلّميه.</li>
+            <li><b>تحت كل كود في السجل:</b> بيانات العميل (الاسم والواتساب والتطبيق) — بتتكتب وقت ما تعملي الكود، أو بعدين من <b>تعديل البيانات</b>. ومعاها زرار <b>تجديد</b> بيفتح واتساب برسالة جاهزة إن اشتراكه قرب يخلص، وزرار <b>رأيه</b> بيسأله رأيته في التطبيق، وزرار <b>إلغاء الاشتراك</b> لو حد طلب استرجاع فلوس — وبعده بتحدّثي <b>قائمة الإلغاء</b> عشان الكود يقف عند العميل.</li>
             <li><b>منطقة المالك</b> في التطبيقات التلاتة: آخر صفحة «اشتراكي» ← سطر «الإصدار» ← رقم المالك ← تفعيل سنة / تفعيل شهر / إلغاء التفعيل.</li>
             <li><b>كل جهاز</b> عنده <b>٤ أيام تجربة</b> من أول فتح. بعدها التطبيق بيقفل على شاشة «اشتراكي» لحد ما يفعّل — وكل بياناته بتفضل مكانها زي ما هي.</li>
           </ol>
@@ -658,19 +728,59 @@ html.locked .app, html.locked .toast{display:none !important}
               <button class="chip" data-m="1">شهر</button>
             </div>
           </div>
+          <div class="cust-box open" id="custBox">
+            <button class="cust-toggle" id="custToggle" type="button" aria-expanded="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              <span>بيانات العميل (اختياري)</span>
+            </button>
+            <div class="cust-body">
+              <p class="cust-hint">بتظهر تحت الكود في السجل، ومعاها زرار واتساب. تقدر تسيبيها فاضية وتضيفيها بعدين من السجل.</p>
+              <div class="field"><label for="cname">اسم العميل</label>
+                <input class="inp" id="cname" autocomplete="off" placeholder="محمد أحمد"></div>
+              <div class="field" style="margin-top:12px"><label for="cphone">رقم الواتساب</label>
+                <input class="inp" id="cphone" dir="ltr" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"></div>
+              <div class="field" style="margin-top:12px"><label>التطبيق</label>
+                <div class="chips" id="capp">
+                  <button class="chip on" type="button" data-a="نوري">نوري</button>
+                  <button class="chip" type="button" data-a="بيتنا">بيتنا</button>
+                  <button class="chip" type="button" data-a="الفاتورة">الفاتورة</button>
+                </div></div>
+            </div>
+          </div>
           <div class="submsg" id="err"></div>
           <button class="subbtn pri" id="gen" style="margin-top:16px">اعملي الكود</button>
         </div>
 
         <div id="out"></div>
 
-        <div class="card due-card" id="dueCard" style="overflow:hidden;display:none">
-          <div class="due-head"><h2>قربوا يخلصوا</h2><span class="tag" id="dueCount"></span></div>
-          <div id="due"></div>
+        <div class="card sum-card" id="sumCard">
+          <div class="sum-grid">
+            <button class="sum ok" type="button" data-f="ok"><b id="cOk">٠</b><span>نشط</span></button>
+            <button class="sum soon" type="button" data-f="soon"><b id="cSoon">٠</b><span>قرب يخلص</span></button>
+            <button class="sum done" type="button" data-f="done"><b id="cDone">٠</b><span>خلص / ملغي</span></button>
+          </div>
+          <div class="sum-foot">
+            <span class="tiny muted">دوسي على أي رقم تشوفي أصحابه. تحت كل كود: واتساب تذكير، واتساب فيدباك، وإلغاء الاشتراك.</span>
+            <button class="link" type="button" id="sumAll" style="display:none">عرض الكل</button>
+          </div>
         </div>
-
+        <div class="card pad rev-card" id="revCard">
+          <div class="sec-title" style="margin:0 0 10px"><h2>قائمة الإلغاء</h2><span class="tag" id="revCount">٠ كود</span></div>
+          <p class="tiny muted" style="line-height:1.75">عشان الكود يقف عند العميل بعد ما تلغي اشتراكه، لازم تحدّثي ملف صغير على النت مرة واحدة بعد كل إلغاء. التطبيقات التلاتة بتسأل عن الملف ده كل ما تفتح، ولو فيه نت.</p>
+          <ol class="steps rev-steps">
+            <li>دوسي <b>نسخ قائمة الإلغاء</b> اللي تحت.</li>
+            <li>افتحي ريبو <b dir="ltr">Nouri</b> على جيت هاب ← ملف <b dir="ltr">revoked.json</b> ← علامة القلم ← امسحي الكل ← الصقي ← <b>Commit changes</b>.</li>
+            <li>أول مرة بس: الملف مش موجود — <b>Add file</b> ← <b>Create new file</b> ← اسمه <b dir="ltr">revoked.json</b> ← الصقي ← <b>Commit</b>.</li>
+          </ol>
+          <p class="tiny muted" style="line-height:1.75;margin-top:8px">اللي معاه نت بيفتح التطبيق بيتقفل في نفس اللحظة. اللي من غير نت بيفضل شغال لحد ما يفتحه وهو فيه نت — وبعدها بيفضل مقفول على جهازه.</p>
+          <div class="rev-btns">
+            <button class="subbtn pri" id="revCopy" type="button">نسخ قائمة الإلغاء</button>
+            <button class="abtn" id="revDl" type="button">تنزيل revoked.json</button>
+          </div>
+          <pre class="rev-prev" id="revPrev"></pre>
+        </div>
         <div class="card" style="overflow:hidden">
-          <div class="sec-title" style="margin:14px 16px 6px"><h2>الأكواد اللي طلعت</h2><button class="link" id="clearLog">مسح السجل</button></div>
+          <div class="sec-title" style="margin:14px 16px 6px"><h2>الأكواد والاشتراكات</h2><button class="link" id="clearLog">مسح السجل</button></div>
           <div id="log"></div>
         </div>
 
@@ -936,10 +1046,18 @@ function generate(){
   }
   var code = subCodeFor(dev, selMonths);
   var today = subToday();
+  var nmEl = document.getElementById('cname'), phEl = document.getElementById('cphone');
+  var nm = nmEl ? String(nmEl.value).trim() : '';
+  var ph = phEl ? String(phEl.value).trim() : '';
+  var rec = {dev:dev, m:selMonths, code:code, at:today, app:custApp};
+  if (nm) rec.name = nm;
+  if (ph) rec.phone = ph;
   var log = logLoad();
-  log.unshift({dev:dev, m:selMonths, code:code, at:today});
+  log.unshift(rec);
   logSave(log);
   document.getElementById('dev').value = dev;
+  if (nmEl) nmEl.value = '';
+  if (phEl) phEl.value = '';
   renderOut(dev, code, selMonths);
   renderLog();
 }
@@ -983,49 +1101,322 @@ function leftText(n){
 }
 function leftClass(n){ return n < 0 ? 'done' : (n <= 14 ? 'soon' : 'ok'); }
 
-function renderLog(){
-  var log = logLoad(), box = document.getElementById('log');
-  if (!log.length){ box.innerHTML = '<div class="empty-log">مفيش أكواد لسه.</div>'; renderDue(); return; }
-  var today = subToday();
-  box.innerHTML = log.map(function(r){
-    var e = codeExpiry(r), left = subDays(today, e);
-    return '<div class="logrow">'
-      + '<div class="lr-top"><span class="d" dir="ltr">' + esc(r.dev) + '</span>'
-      + '<span>' + (TERM_NAME[r.m] || '') + '</span>'
-      + '<span class="dot">·</span>'
-      + '<span>طلع ' + subArDate(r.at) + '</span></div>'
-      + '<div class="lr-bot"><b>' + esc(r.code) + '</b>'
-      + '<button class="cbtn" data-copy="' + esc(r.code) + '">نسخ</button></div>'
-      + '<div class="lr-exp"><span class="exp ' + leftClass(left) + '">ينتهي ' + subArDate(e) + ' · ' + leftText(left) + '</span></div>'
-      + '</div>';
-  }).join('');
-  bindCopy();
-  renderDue();
+/* =====================================================================
+   بيانات العميل + قفل الاشتراك (استرجاع فلوس) + رسايل الواتساب
+   ===================================================================== */
+var APP_LIST = ['نوري', 'بيتنا', 'الفاتورة'];
+var REASONS  = ['استرجاع فلوس', 'إلغاء بطلب العميل', 'سبب تاني'];
+var panel = null;            /* {i: رقم السطر في السجل, t: 'edit' | 'close'} */
+var filter = 'all';          /* all | ok | soon | done */
+var panelApp = 'نوري';
+var panelReason = 'استرجاع فلوس';
+var custApp = 'نوري';
+
+function recApp(r){ return (r && r.app) ? r.app : 'نوري'; }
+function recExpiry(r){ return codeExpiry(r); }
+function recState(r){
+  var left = subDays(subToday(), recExpiry(r));
+  if (r.closed) return {key:'closed', left:left, label:'ملغي — مسترجع'};
+  if (left < 0) return {key:'done', left:left, label:'خلص'};
+  if (left <= 7) return {key:'soon', left:left, label:'قرب يخلص'};
+  return {key:'ok', left:left, label:'نشط'};
 }
 
-/* «قربوا يخلصوا»: أي كود باقي له ١٤ يوم أو أقل (أو خلص خلاص) */
-function renderDue(){
-  var card = document.getElementById('dueCard');
-  if (!card) return;
-  var today = subToday();
-  var rows = logLoad().map(function(r){
-    var e = codeExpiry(r);
-    return {r:r, e:e, left:subDays(today, e)};
-  }).filter(function(x){ return x.left <= 14; })
-    .sort(function(a, b){ return a.left - b.left; });
+/* رقم واتساب: بنحوّل 01xxxxxxxxx لـ 201xxxxxxxxx */
+function waPhone(v){
+  var s = String(v == null ? '' : v).replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+  s = s.replace(/[^0-9+]/g, '');
+  if (s.charAt(0) === '+') s = s.slice(1);
+  if (s.indexOf('00') === 0) s = s.slice(2);
+  if (s.length === 11 && s.charAt(0) === '0') return '20' + s.slice(1);
+  if (s.length === 10 && s.charAt(0) === '1') return '20' + s;
+  return s;
+}
+function waHi(r){
+  var nm = String((r && r.name) || '').trim();
+  return nm ? ('أهلاً ' + nm + '،\n') : 'أهلاً،\n';
+}
+/* رسالة التجديد / الانتهاء */
+function waMsgRenew(r){
+  var app = recApp(r), st = recState(r);
+  if (r.closed) return waHi(r) + 'اشتراكك في ' + app + ' اتقفل يوم ' + subArDate(r.closedAt || subToday()) + '.\nشكرًا ليك.';
+  if (st.key === 'done') return waHi(r) + 'اشتراكك في ' + app + ' خلص يوم ' + subArDate(recExpiry(r)) + '.\n'
+    + 'لو عايز تجدد، افتح «اشتراكي» جوه التطبيق وابعتلي سكرين التحويل.';
+  return waHi(r) + 'اشتراكك في ' + app + ' قرب يخلص — آخر يوم ' + subArDate(recExpiry(r)) + '.\n'
+    + 'عشان متوقفش، تقدر تجدد من صفحة «اشتراكي» جوه التطبيق.\n'
+    + 'السعر ' + SUB_CFG.priceText + '.';
+}
+/* رسالة رأي العميل في التطبيق */
+function waMsgFeed(r){
+  var app = recApp(r);
+  return waHi(r) + 'عايز أعرف رأيك في ' + app + ' — إيه اللي عاجبك، وإيه اللي ناقص أو محتاج يتحسن؟\n'
+    + 'كلمة منك بتفرق معايا.';
+}
+function waHref(r, kind){
+  var p = waPhone(r.phone);
+  if (!p) return '';
+  var msg = (kind === 'feed') ? waMsgFeed(r) : waMsgRenew(r);
+  return 'https://wa.me/' + p + '?text=' + encodeURIComponent(msg);
+}
+function waIcon(){
+  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.09c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.94-4.4-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.41-.07.64.49.24.58.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>';
+}
 
+/* ---------- حفظ وتعديل ---------- */
+function saveRec(i, patch){
+  var log = logLoad();
+  if (!log[i]) return;
+  for (var k in patch){ if (Object.prototype.hasOwnProperty.call(patch, k)) log[i][k] = patch[k]; }
+  logSave(log);
+}
+
+/* ---------- الخلاصة ---------- */
+function renderStats(log){
+  var c = {ok:0, soon:0, done:0};
+  log.forEach(function(r){
+    var s = recState(r);
+    if (s.key === 'closed' || s.key === 'done') c.done++;
+    else c[s.key]++;
+  });
+  var okEl = document.getElementById('cOk'), soonEl = document.getElementById('cSoon'), doneEl = document.getElementById('cDone');
+  if (okEl) okEl.textContent = subAr(c.ok);
+  if (soonEl) soonEl.textContent = subAr(c.soon);
+  if (doneEl) doneEl.textContent = subAr(c.done);
+  document.querySelectorAll('.sum').forEach(function(b){ b.classList.toggle('on', filter === b.getAttribute('data-f')); });
+  var all = document.getElementById('sumAll');
+  if (all) all.style.display = (filter === 'all') ? 'none' : '';
+}
+
+/* ---------- سطر الكود ---------- */
+function rowHtml(x){
+  var r = x.r, s = x.s, i = x.i;
+  var nm = String(r.name || '').trim();
+  var ph = String(r.phone || '').trim();
+  var app = String(r.app || '').trim();
+  var renew = waHref(r, 'renew');
+  var feed  = waHref(r, 'feed');
+
+  var h = '<div class="logrow' + (r.closed ? ' closed' : '') + '">';
+
+  h += '<div class="lr-top"><span class="d" dir="ltr">' + esc(r.dev) + '</span>'
+     + '<span>' + (TERM_NAME[r.m] || '') + '</span><span class="dot">·</span>'
+     + '<span>طلع ' + subArDate(r.at) + '</span>'
+     + '<span class="st ' + s.key + '">' + s.label + '</span></div>';
+
+  if (nm || ph){
+    h += '<div class="lr-cust"><b>' + esc(nm || 'بدون اسم') + '</b>'
+       + '<span class="pill grey">' + esc(app || 'نوري') + '</span>'
+       + (ph ? '<span class="ph" dir="ltr">' + esc(ph) + '</span>' : '<span class="ph none">مفيش رقم</span>')
+       + '</div>';
+  } else {
+    h += '<div class="lr-cust miss">مفيش بيانات عميل — ضيفي الاسم والرقم عشان زرار الواتساب يشتغل.</div>';
+  }
+
+  h += '<div class="lr-bot"><b>' + esc(r.code) + '</b>'
+     + '<button class="cbtn" data-copy="' + esc(r.code) + '">نسخ</button></div>';
+
+  if (r.closed){
+    h += '<div class="lr-exp"><span class="exp done">ملغي يوم ' + subArDate(r.closedAt || r.at)
+       + (r.reason ? ' · ' + esc(r.reason) : '') + '</span></div>';
+  } else {
+    h += '<div class="lr-exp"><span class="exp ' + leftClass(s.left) + '">ينتهي ' + subArDate(recExpiry(r))
+       + ' · ' + leftText(s.left) + '</span></div>';
+  }
+
+  var acts = '';
+  if (renew && !r.closed) acts += '<a class="abtn wa" href="' + esc(renew) + '" target="_blank" rel="noopener">' + waIcon() + 'واتساب تذكير</a>';
+  if (feed && !r.closed)  acts += '<a class="abtn fb" href="' + esc(feed) + '" target="_blank" rel="noopener">' + waIcon() + 'واتساب فيدباك</a>';
+  if (renew && r.closed)  acts += '<a class="abtn wa" href="' + esc(renew) + '" target="_blank" rel="noopener">' + waIcon() + 'واتساب</a>';
+  if (r.closed) acts += '<button class="abtn" type="button" data-reopen="' + i + '">رجّع الاشتراك</button>';
+  else acts += '<button class="abtn danger" type="button" data-close="' + i + '">إلغاء الاشتراك</button>';
+  acts += '<button class="abtn" type="button" data-edit="' + i + '">' + ((nm || ph) ? 'تعديل البيانات' : 'ضيفي بيانات العميل') + '</button>';
+  h += '<div class="lr-acts">' + acts + '</div>';
+
+  if (panel && panel.i === i){
+    h += (panel.t === 'edit') ? editPanelHtml(r, i) : closePanelHtml(r, i);
+  }
+  h += '</div>';
+  return h;
+}
+
+function editPanelHtml(r, i){
+  var chips = APP_LIST.map(function(a){
+    return '<button class="chip' + (a === panelApp ? ' on' : '') + '" type="button" data-app="' + esc(a) + '">' + esc(a) + '</button>';
+  }).join('');
+  return '<div class="panel">'
+    + '<div class="panel-hd">بيانات العميل — <b>' + esc(r.dev) + '</b></div>'
+    + '<div class="field"><label for="pn">اسم العميل</label>'
+    + '<input class="inp" id="pn" autocomplete="off" value="' + esc(r.name || '') + '" placeholder="محمد أحمد"></div>'
+    + '<div class="field"><label for="pp">رقم الواتساب</label>'
+    + '<input class="inp" id="pp" dir="ltr" inputmode="tel" autocomplete="off" value="' + esc(r.phone || '') + '" placeholder="01xxxxxxxxx"></div>'
+    + '<div class="field"><label>التطبيق</label><div class="chips" id="pa">' + chips + '</div></div>'
+    + '<div class="pacts"><button class="subbtn pri" type="button" data-save="' + i + '">حفظ</button>'
+    + '<button class="abtn" type="button" data-cancel="1">إلغاء</button></div>'
+    + '</div>';
+}
+
+function closePanelHtml(r, i){
+  var chips = REASONS.map(function(a){
+    return '<button class="chip' + (a === panelReason ? ' on' : '') + '" type="button" data-reason="' + esc(a) + '">' + esc(a) + '</button>';
+  }).join('');
+  return '<div class="panel">'
+    + '<div class="panel-hd">إلغاء اشتراك — <b>' + esc(r.dev) + '</b></div>'
+    + '<div class="field"><label>السبب</label><div class="chips" id="cr">' + chips + '</div></div>'
+    + '<div class="field"><label for="cd">تاريخ الإلغاء</label>'
+    + '<input class="inp" id="cd" type="date" dir="ltr" value="' + subToday() + '"></div>'
+    + '<div class="panel-warn">الكود مش بيتمسح — بيتعلّم «ملغي» وبيتشال من العدد، والسجل بيفضل معاك. عشان يقف عند العميل كمان، انزلي لـ«قائمة الإلغاء» بعد ما تلغي وحدّثي ملف <b dir="ltr">revoked.json</b> — أول ما يفتح التطبيق وهو فيه نت هيتقفل، ويفضل مقفول على جهازه.</div>'
+    + '<div class="pacts"><button class="subbtn pri" type="button" data-confirm="' + i + '" style="background:linear-gradient(160deg,#C0503C,#A3402C);border-color:#A3402C">ألغي الاشتراك</button>'
+    + '<button class="abtn" type="button" data-cancel="1">رجوع</button></div>'
+    + '</div>';
+}
+
+
+/* ---------- قائمة الإلغاء: نفس حساب الهاش اللي جوه التطبيقات ---------- */
+function subRevHash(code){
+  var base = 'RV1|' + String(code || '').toUpperCase(), out = '', i;
+  for (i = 0; i < 8; i++){ out += SUB_ALPHA.charAt(subHash(base + '|' + i) & 31); }
+  return out;
+}
+function revList(){
+  var seen = {}, out = [];
+  logLoad().forEach(function(r){
+    if (!r.closed || !r.code) return;
+    var h = subRevHash(r.code);
+    if (!seen[h]){ seen[h] = 1; out.push(h); }
+  });
+  return out;
+}
+function revJson(){
+  return JSON.stringify({v:1, updated:subToday(), codes:revList()}, null, 1);
+}
+function renderRev(){
+  var box = document.getElementById('revPrev');
+  if (!box) return;
+  document.getElementById('revCount').textContent = subAr(revList().length) + ' كود';
+  box.textContent = revJson();
+}
+function copyRev(){ subCopy(revJson(), 'اتنسخت — الصقيها في revoked.json على جيت هاب'); }
+function downloadRev(){
+  try {
+    var blob = new Blob([revJson()], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'revoked.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try { URL.revokeObjectURL(a.href); } catch(e){} }, 4000);
+    toast('اتنزّل revoked.json');
+  } catch(e){ toast('معلش، انسخي القائمة بإيدك'); }
+}
+
+/* ---------- رسم السجل ---------- */
+function renderLog(){
+  var log = logLoad();
+  renderStats(log);
+  var box = document.getElementById('log');
+  if (!box) return;
+  var rows = log.map(function(r, i){ return {r:r, i:i, s:recState(r)}; });
+  if (filter === 'ok') rows = rows.filter(function(x){ return x.s.key === 'ok'; });
+  else if (filter === 'soon') rows = rows.filter(function(x){ return x.s.key === 'soon'; });
+  else if (filter === 'done') rows = rows.filter(function(x){ return x.s.key === 'done' || x.s.key === 'closed'; });
+
+  var rank = function(k){ return k === 'soon' ? 0 : (k === 'ok' ? 1 : (k === 'done' ? 2 : 3)); };
+  rows.sort(function(a, b){
+    var ra = rank(a.s.key), rb = rank(b.s.key);
+    if (ra !== rb) return ra - rb;
+    if (ra === 2) return b.s.left - a.s.left;
+    if (ra === 3) return String(b.r.closedAt || '').localeCompare(String(a.r.closedAt || ''));
+    return a.s.left - b.s.left;
+  });
+
+  renderRev();
   if (!rows.length){
-    card.style.display = 'none';
-    document.getElementById('due').innerHTML = '';
+    box.innerHTML = '<div class="empty-log">' + (log.length ? 'مفيش حاجة في الاختيار ده.' : 'مفيش أكواد لسه.') + '</div>';
     return;
   }
-  card.style.display = '';
-  document.getElementById('dueCount').innerHTML = '<b>' + subAr(rows.length) + '</b> عميل';
-  document.getElementById('due').innerHTML = rows.map(function(x){
-    return '<div class="due-row"><span class="d">' + esc(x.r.dev) + '</span>'
-      + '<div class="g">ينتهي ' + subArDate(x.e) + '<span>' + (TERM_NAME[x.r.m] || '') + ' · ' + leftText(x.left) + '</span></div>'
-      + '<span class="exp ' + leftClass(x.left) + '">' + (x.left < 0 ? 'محتاج تجديد' : 'قرّب يخلص') + '</span></div>';
-  }).join('');
+  box.innerHTML = rows.map(rowHtml).join('');
+  bindCopy();
+}
+
+/* ---------- أحداث السجل (تفويض، عشان السطور بتترسم من جديد) ---------- */
+function logClick(e){
+  var t = (e.target && e.target.closest) ? e.target.closest('[data-edit],[data-close],[data-reopen],[data-save],[data-confirm],[data-cancel],[data-app],[data-reason]') : null;
+  if (!t) return;
+  var i, log;
+
+  if (t.hasAttribute('data-edit')){
+    i = Number(t.getAttribute('data-edit'));
+    log = logLoad();
+    panel = {i:i, t:'edit'};
+    panelApp = recApp(log[i]);
+    renderLog();
+    return;
+  }
+  if (t.hasAttribute('data-close')){
+    i = Number(t.getAttribute('data-close'));
+    panel = {i:i, t:'close'};
+    panelReason = 'استرجاع فلوس';
+    renderLog();
+    return;
+  }
+  if (t.hasAttribute('data-cancel')){ panel = null; renderLog(); return; }
+  if (t.hasAttribute('data-app') || t.hasAttribute('data-reason')){
+    var isApp = t.hasAttribute('data-app');
+    if (isApp) panelApp = t.getAttribute('data-app');
+    else panelReason = t.getAttribute('data-reason');
+    var wrap = t.parentNode;
+    if (wrap && wrap.querySelectorAll){
+      wrap.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === t); });
+    }
+    return;
+  }
+  if (t.hasAttribute('data-save')){
+    i = Number(t.getAttribute('data-save'));
+    var nmEl = document.getElementById('pn'), ppEl = document.getElementById('pp');
+    saveRec(i, {
+      name: nmEl ? String(nmEl.value).trim() : '',
+      phone: ppEl ? String(ppEl.value).trim() : '',
+      app: panelApp
+    });
+    panel = null;
+    renderLog();
+    toast('اتحفظت بيانات العميل');
+    return;
+  }
+  if (t.hasAttribute('data-confirm')){
+    i = Number(t.getAttribute('data-confirm'));
+    var cdEl = document.getElementById('cd');
+    saveRec(i, {closed:true, closedAt: (cdEl && cdEl.value) ? cdEl.value : subToday(), reason: panelReason});
+    panel = null;
+    renderLog();
+    toast('الاشتراك اتلغى — نزّلي قائمة الإلغاء عشان يقف عند العميل');
+    return;
+  }
+  if (t.hasAttribute('data-reopen')){
+    i = Number(t.getAttribute('data-reopen'));
+    saveRec(i, {closed:false, closedAt:'', reason:''});
+    renderLog();
+    toast('الاشتراك رجع شغال');
+    return;
+  }
+}
+
+function bindLog(){
+  var box = document.getElementById('log');
+  if (box && !box._bound){ box.addEventListener('click', logClick); box._bound = true; }
+  document.querySelectorAll('.sum').forEach(function(b){
+    if (b._bound) return;
+    b._bound = true;
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-f');
+      filter = (filter === f) ? 'all' : f;
+      renderLog();
+    });
+  });
+  var all = document.getElementById('sumAll');
+  if (all && !all._bound){
+    all._bound = true;
+    all.addEventListener('click', function(){ filter = 'all'; renderLog(); });
+  }
 }
 
 function bindCopy(){
@@ -1045,9 +1436,36 @@ document.getElementById('appurl').addEventListener('input', function(){
   if (LAST) renderOut(LAST.dev, LAST.code, LAST.months);
 });
 document.getElementById('dev').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); generate(); } });
+document.getElementById('revCopy').addEventListener('click', copyRev);
+document.getElementById('revDl').addEventListener('click', downloadRev);
+document.getElementById('custToggle').addEventListener('click', function(){
+  var box = document.getElementById('custBox');
+  var open = box.classList.toggle('open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.getElementById('capp').addEventListener('click', function(e){
+  var b = e.target.closest('[data-a]'); if (!b) return;
+  custApp = b.getAttribute('data-a');
+  this.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === b); });
+});
+document.getElementById('dev').addEventListener('change', function(){
+  var d = normDev(this.value);
+  if (d.length !== 6) return;
+  var log = logLoad(), hit = null, i;
+  for (i = 0; i < log.length; i++){ if (log[i].dev === d){ hit = log[i]; break; } }
+  if (!hit) return;
+  var cn = document.getElementById('cname'), cp = document.getElementById('cphone');
+  if (cn && !cn.value && hit.name) cn.value = hit.name;
+  if (cp && !cp.value && hit.phone) cp.value = hit.phone;
+  if (hit.app && APP_LIST.indexOf(hit.app) >= 0){
+    custApp = hit.app;
+    document.querySelectorAll('#capp .chip').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-a') === hit.app); });
+  }
+  document.getElementById('custBox').classList.add('open');
+});
 document.getElementById('clearLog').addEventListener('click', function(){
   if (!logLoad().length){ toast('السجل فاضي أصلاً'); return; }
-  if (!confirm('هتمسحي سجل الأكواد كله؟')) return;
+  if (!confirm('هتمسحي كل الأكواد وبيانات العملاء؟')) return;
   logSave([]); renderLog(); toast('اتمسح السجل');
 });
 
@@ -1066,8 +1484,8 @@ function gateBootApp(){
   gateStarted = true;
   document.getElementById('appurl').value = appUrl();
   renderLog();
-  renderDue();
   bindCopy();
+  bindLog();
 }
 function gateErr(msg){
   var e = document.getElementById('pinErr');
@@ -1141,8 +1559,6 @@ function gateLock(){
   try { localStorage.removeItem(GATE_KEY); } catch (e) {}
   document.getElementById('out').innerHTML = '';
   document.getElementById('log').innerHTML = '';
-  document.getElementById('due').innerHTML = '';
-  document.getElementById('dueCard').style.display = 'none';
   LAST = null;
   gateShow();
 }
