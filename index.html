@@ -1205,7 +1205,7 @@ function dupName(dev, name, code){
   var log = logLoad(), nm = String(name || '').trim();
   for (var i = 0; i < log.length; i++){
     var o = log[i];
-    if (!o || o.dev !== dev || o.code === code) continue;
+    if (!o || o.dev !== dev) continue;
     var on = String(o.name || '').trim();
     if (on && on !== nm) return on;
   }
