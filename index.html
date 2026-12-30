@@ -684,11 +684,10 @@ html.locked .app, html.locked .toast{display:none !important}
           <ol class="steps">
             <li><b>العميل بيحوّل:</b> ١٩٩ جنيه في السنة (و٤٩٩ لتطبيق الأوردرات) على <b>فودافون كاش</b> أو <b>إنستاباي</b> على الرقم <b dir="ltr">01019201338</b>، وبيبعتلك <b>سكرين التحويل</b> و<b>كود الجهاز</b> (٦ خانات زي <b dir="ltr">A7K2M9</b>) من صفحة «اشتراكي» جوه التطبيق، على واتساب <b dir="ltr">01124349186</b>.</li>
             <li><b>تتأكدي من التحويل</b>، وتكتبي كود الجهاز تحت، تختاري المدة (١٢ شهر)، وتدوسي <b>اعملي الكود</b>.</li>
-            <li><b>تبعتي له التفعيل</b> بواحدة من التلات طرق دي:
+            <li><b>تبعتي لها التفعيل</b> بواحدة من الطريقتين دول:
               <ul class="ways">
                 <li><b>كود:</b> تنسخي الكود وتبعتهوله، وهو يكتبه في صفحة «اشتراكي» ويضغط «فعّلي الاشتراك».</li>
                 <li><b>لينك:</b> لو حطّيتي رابط التطبيق فوق، بيطلعلك <b>لينك تفعيل</b> جاهز — تبعتهوله، وأول ما يفتحه التطبيق بيتفعّل لوحده.</li>
-                <li><b>تفعيل من عندك:</b> لو الجهاز معاكي، افتحي «اشتراكي» ← انزلي لآخر الصفحة ← دوسي على سطر «الإصدار» ← اكتبي رقم المالك ← «تفعيل سنة» أو «تفعيل شهر».</li>
               </ul>
             </li>
             <li><b>لو الكود اترفض:</b> أشهر سبب إن كود الجهاز اللي بعتّهولك مش هو اللي في التطبيق (حرف واحد بيفرق)، أو إنه بيحاول يفعّل جهاز تاني. اطلبي منه يفتح «اشتراكي» ويصوّرلك كود الجهاز من الشاشة نفسها، واعملي كود جديد بالكود الصح. ولو الكود قديم من قبل ما السر يتغيّر، لازم كود جديد — القديم بيقف خلاص.</li>
@@ -1081,6 +1080,11 @@ function linkBlock(code){
     + '<p class="tiny muted" style="margin-top:8px;line-height:1.7">ابعتي اللينك ده للعميل — أول ما يفتحه التطبيق بيتفعّل لوحده.</p></div>';
 }
 
+function custMsg(dev, code){
+  return 'كود التفعيل لاشتراك ' + SUB_CFG.appName + ': ' + code + '\n'
+       + 'افتحي التطبيق ← «حفظي» ← «اشتراكي» ← الصقي الكود في خانة «عندك كود تفعيل؟» ← «فعّلي الاشتراك».\n'
+       + 'الكود ده بيشتغل على الجهاز اللي كوده ' + dev + ' بس.';
+}
 function renderOut(dev, code, months){
   LAST = {dev:dev, code:code, months:months};
   document.getElementById('out').innerHTML =
@@ -1092,6 +1096,7 @@ function renderOut(dev, code, months){
     + '<span class="tag">المدة <b>' + TERM_NAME[months] + '</b></span>'
     + '<span class="tag">النهاردة <b>' + subArDate(subToday()) + '</b></span></div>'
     + '<p class="tiny muted" style="margin-top:12px;line-height:1.7">ابعتي الكود ده للعميل زي ما هو. بيشتغل على الجهاز اللي كوده <b dir="ltr">' + esc(dev) + '</b> بس.</p>'
+    + '<div style="margin-top:10px"><button class="cbtn" data-copy="' + esc(custMsg(dev, code)) + '" data-msg="اتنسخت رسالة العميلة" style="padding:10px 14px;font-size:12.5px">نسخ رسالة العميلة</button></div>'
     + linkBlock(code)
     + '</div>';
   bindCopy();
@@ -1196,6 +1201,16 @@ function renderStats(log){
 }
 
 /* ---------- سطر الكود ---------- */
+function dupName(dev, name, code){
+  var log = logLoad(), nm = String(name || '').trim();
+  for (var i = 0; i < log.length; i++){
+    var o = log[i];
+    if (!o || o.dev !== dev || o.code === code) continue;
+    var on = String(o.name || '').trim();
+    if (on && on !== nm) return on;
+  }
+  return '';
+}
 function rowHtml(x){
   var r = x.r, s = x.s, i = x.i;
   var nm = String(r.name || '').trim();
@@ -1205,6 +1220,9 @@ function rowHtml(x){
   var feed  = waHref(r, 'feed');
 
   var h = '<div class="logrow' + (r.closed ? ' closed' : '') + '">';
+
+  var dupn = dupName(r.dev, r.name, r.code);
+  if (dupn) h += '<div style="font-size:11.5px;color:#A3291D;font-weight:800;margin-top:5px;line-height:1.6">نفس كود الجهاز ده متسجل قبل كده باسم ' + esc(dupn) + ' — اتأكدي إنه نفس العميل.</div>';
 
   h += '<div class="lr-top"><span class="d" dir="ltr">' + esc(r.dev) + '</span>'
      + '<span>' + (TERM_NAME[r.m] || '') + '</span><span class="dot">·</span>'
